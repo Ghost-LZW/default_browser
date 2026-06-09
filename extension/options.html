@@ -58,6 +58,15 @@
 
     <button id="save" class="btn primary save">保存</button>
     <span id="saved" class="saved"></span>
+
+    <div class="listSection" style="margin-top:28px;border-top:1px solid var(--border);padding-top:20px;">
+      <h3>地址栏放行</h3>
+      <p class="desc">勾选后，你<strong>自己在地址栏输入或粘贴</strong>的网址会自动放行（视为主动行为）；只有页面链接、JS 跳转、追踪重定向才会停在拦截页。原始网址在放行前仍不联网。</p>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;">
+        <input type="checkbox" id="releaseTyped">
+        放行地址栏直接输入/粘贴的网址
+      </label>
+    </div>
   </main>
   <script src="options.js"></script>
 </body>

@@ -21,7 +21,10 @@ let releaseRuleCounterBase = 9000;
 const DEFAULTS = {
   mode: 'whitelist',
   whitelist: [],
-  blacklist: []
+  blacklist: [],
+  // Auto-release navigations the user typed/pasted into the address bar.
+  // The original URL is still never fetched until this auto-release fires.
+  releaseTyped: true
 };
 
 function interceptBase() {
@@ -135,6 +138,49 @@ async function releaseUrl(url) {
 
   return true;
 }
+
+// Parse the original URL out of an intercept-page URL (everything after ?url=).
+function originalFromInterceptUrl(interceptUrl) {
+  const marker = '?url=';
+  const idx = interceptUrl.indexOf(marker);
+  if (idx === -1) return '';
+  return interceptUrl.slice(idx + marker.length);
+}
+
+// Auto-release navigations that originated from the user typing/pasting in the
+// address bar. We can only learn the navigation's origin AFTER it commits — and
+// by then DNR has already redirected it to our (local, network-free) intercept
+// page. So when the intercept page commits, we inspect how the navigation began
+// and, if it was address-bar input, immediately release the original URL.
+//
+// transitionType 'typed'/'generated' and the 'from_address_bar' qualifier all
+// indicate address-bar origin. We check both fields because it's not guaranteed
+// which survives the DNR redirect — belt and suspenders.
+const ADDRESS_BAR_TYPES = new Set(['typed', 'generated', 'keyword', 'keyword_generated']);
+
+chrome.webNavigation.onCommitted.addListener(async (details) => {
+  if (details.frameId !== 0) return; // top frame only
+  const base = interceptBase();
+  if (!details.url.startsWith(base)) return; // only our intercept page
+
+  const { releaseTyped } = await getConfig();
+  if (!releaseTyped) return;
+
+  const qualifiers = details.transitionQualifiers || [];
+  const fromAddressBar =
+    ADDRESS_BAR_TYPES.has(details.transitionType) ||
+    qualifiers.includes('from_address_bar');
+
+  if (!fromAddressBar) return;
+
+  const original = originalFromInterceptUrl(details.url);
+  if (!original) return;
+
+  await releaseUrl(original);
+  // Navigate the tab back to the original URL; the one-shot allow rule lets it
+  // through without being re-caught.
+  chrome.tabs.update(details.tabId, { url: original });
+}, { url: [{ urlPrefix: chrome.runtime.getURL('intercept.html') }] });
 
 // Messages from the intercept page / options page.
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {

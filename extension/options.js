@@ -1,7 +1,7 @@
 // Options page: edit mode + domain lists, persist to chrome.storage.sync.
 // background.js listens for storage changes and rebuilds DNR rules automatically.
 
-const DEFAULTS = { mode: 'whitelist', whitelist: [], blacklist: [] };
+const DEFAULTS = { mode: 'whitelist', whitelist: [], blacklist: [], releaseTyped: true };
 
 function linesToList(text) {
   return text.split('\n')
@@ -28,6 +28,7 @@ async function load() {
   document.querySelector(`input[name=mode][value=${cfg.mode}]`).checked = true;
   document.getElementById('whitelist').value = listToLines(cfg.whitelist);
   document.getElementById('blacklist').value = listToLines(cfg.blacklist);
+  document.getElementById('releaseTyped').checked = cfg.releaseTyped;
   reflectMode(cfg.mode);
 }
 
@@ -43,7 +44,8 @@ document.getElementById('save').addEventListener('click', async () => {
   const cfg = {
     mode: currentMode(),
     whitelist: linesToList(document.getElementById('whitelist').value),
-    blacklist: linesToList(document.getElementById('blacklist').value)
+    blacklist: linesToList(document.getElementById('blacklist').value),
+    releaseTyped: document.getElementById('releaseTyped').checked
   };
   await chrome.storage.sync.set(cfg);
   // normalize textareas to the cleaned lists
