@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>已拦截链接 · LinkCatcher</title>
+  <link rel="stylesheet" href="intercept.css">
+</head>
+<body>
+  <main class="card">
+    <div class="badge">已拦截 · 尚未访问</div>
+    <h1>这个链接被拦下了</h1>
+    <p class="hint">LinkCatcher 在请求发出前就拦住了它。下面是完整的原始地址（含追踪参数），<strong>目前没有发起任何网络访问</strong>。</p>
+
+    <section class="urlbox">
+      <div class="label">原始链接</div>
+      <code id="url" class="url"></code>
+    </section>
+
+    <section class="urlbox cleaned" id="cleanedBox" hidden>
+      <div class="label">清洗追踪参数后</div>
+      <code id="cleanedUrl" class="url"></code>
+    </section>
+
+    <div class="actions">
+      <button id="copy" class="btn">复制链接</button>
+      <button id="release" class="btn primary">仍然访问</button>
+      <button id="releaseClean" class="btn primary ghost">清洗参数后访问</button>
+    </div>
+
+    <div class="actions secondary">
+      <button id="whitelist" class="btn small">把该域名加入白名单并访问</button>
+      <button id="close" class="btn small">关闭标签页</button>
+    </div>
+
+    <p class="status" id="status"></p>
+  </main>
+  <script src="intercept.js"></script>
+</body>
+</html>

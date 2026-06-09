@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="intercept.css">
+  <style>
+    body { padding: 16px; min-height: auto; display: block; background: var(--card); }
+    .card { padding: 0; border: none; box-shadow: none; max-width: 260px; }
+    h1 { font-size: 16px; }
+    .mode { font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
+    .mode b { color: var(--accent2); }
+    .btn { width: 100%; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">LinkCatcher</div>
+    <h1>正在拦截浏览器跳转</h1>
+    <p class="mode">当前模式：<b id="mode">…</b></p>
+    <button id="toggle" class="btn">切换模式</button>
+    <button id="settings" class="btn primary">打开设置</button>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

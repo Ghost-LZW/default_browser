@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "LinkCatcher for Chrome",
+  "version": "1.0",
+  "description": "隐私优先地拦截 Chrome 内的网页跳转：捕获链接并停在本地拦截页，绝不自动访问。支持白名单/黑名单两种模式。",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "LinkCatcher",
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["intercept.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

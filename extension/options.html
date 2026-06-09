@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>LinkCatcher 设置</title>
+  <link rel="stylesheet" href="intercept.css">
+  <style>
+    body { align-items: flex-start; }
+    .card { max-width: 720px; }
+    .modeRow { display: flex; gap: 12px; margin: 8px 0 24px; }
+    .modeOpt {
+      flex: 1; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; cursor: pointer; background: #12151b; transition: border-color .15s, background .15s;
+    }
+    .modeOpt.active { border-color: var(--accent); background: rgba(79,140,255,0.08); }
+    .modeOpt h3 { margin: 0 0 6px; font-size: 15px; }
+    .modeOpt p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .modeOpt input { margin-right: 8px; }
+    textarea {
+      width: 100%; min-height: 160px; background: #12151b; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      font-family: "SF Mono", Menlo, monospace; font-size: 13px; line-height: 1.6; resize: vertical;
+    }
+    .listSection { margin-bottom: 20px; }
+    .listSection.dimmed { opacity: 0.4; pointer-events: none; }
+    .save { margin-top: 8px; }
+    .saved { color: var(--accent2); margin-left: 12px; font-size: 13px; }
+    .desc { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 4px 0 12px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">LinkCatcher 设置</div>
+    <h1>拦截模式</h1>
+
+    <div class="modeRow">
+      <label class="modeOpt" id="optWhite">
+        <h3><input type="radio" name="mode" value="whitelist">白名单模式</h3>
+        <p>默认拦住所有顶级导航，只放行白名单里的域名。隐私最强。</p>
+      </label>
+      <label class="modeOpt" id="optBlack">
+        <h3><input type="radio" name="mode" value="blacklist">黑名单模式</h3>
+        <p>默认放行所有网站，只拦截黑名单里的域名。最不打扰。</p>
+      </label>
+    </div>
+
+    <div class="listSection" id="whiteSection">
+      <h3>白名单域名</h3>
+      <p class="desc">每行一个域名（如 <code>github.com</code>），自动含子域名。这些域名会直接放行、不拦截。</p>
+      <textarea id="whitelist" placeholder="github.com&#10;wikipedia.org&#10;mail.google.com"></textarea>
+    </div>
+
+    <div class="listSection" id="blackSection">
+      <h3>黑名单域名</h3>
+      <p class="desc">每行一个域名。只有这些域名会被拦截到本地页面。</p>
+      <textarea id="blacklist" placeholder="tracking.example.com&#10;ads.example.net"></textarea>
+    </div>
+
+    <button id="save" class="btn primary save">保存</button>
+    <span id="saved" class="saved"></span>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>
